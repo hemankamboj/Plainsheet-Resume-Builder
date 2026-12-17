@@ -1,0 +1,10 @@
+:root{--ink:#14213d;--blue:#2456c4;--mark:#ffe66d;--desk:#eef1f6}
+*{box-sizing:border-box}body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',sans-serif}
+header,nav,.bar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}header{justify-content:space-between;padding:1rem 5vw}
+main{max-width:760px;margin:auto;padding:1rem 5vw 4rem}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1}a{color:var(--blue)}
+.lead{font-size:1.2rem}.sheet{background:#fff;padding:2rem;box-shadow:6px 8px 0 #cbd3e3}del{color:#a32f2f}ins{background:var(--mark);text-decoration:none}
+label{display:block;margin:.6rem 0}input,textarea,select{display:block;width:100%;font:inherit;padding:.55rem;border:1px solid #8d99b3;border-radius:4px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 1rem}.narrow{max-width:360px}
+button,.btn{font:inherit;font-weight:700;background:var(--blue);color:#fff;border:2px solid var(--blue);border-radius:4px;padding:.5rem 1rem;cursor:pointer;text-decoration:none;display:inline-block;margin:.3rem 0}
+.quiet{background:transparent;color:var(--blue)}.note{background:var(--mark);padding:.7rem 1rem}.bar{position:sticky;bottom:0;background:var(--desk);padding:.5rem 0}
+.hide{position:absolute;left:-9999px}:focus-visible{outline:3px solid #d18b00}

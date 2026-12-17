@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plainsheet resume builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<header><a href="/"><b>Plainsheet</b></a><nav>{% if me %}<a href="/app">My resumes</a>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button class="quiet">Log out</button></form>
+{% else %}<a href="/auth/login">Log in</a><a href="/auth/signup">Sign up</a>{% endif %}</nav></header>
+<main>{% for m in get_flashed_messages() %}<p class="note" role="status">{{m}}</p>{% endfor %}{% block main %}{% endblock %}</main></html>

@@ -1,0 +1,7 @@
+flask
+gunicorn
+rendercv[full]
+stripe
+anthropic
+python-dotenv
+pyyaml

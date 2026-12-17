@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block main %}<h1>My resumes</h1>
+{% for r in rows %}<p><a href="/resume/{{r.id}}">{{r.title}}</a></p>{% else %}<p>No resumes yet. Start your first one.</p>{% endfor %}
+<form method="post" action="/new"><input type="hidden" name="csrf" value="{{csrf}}"><button>New resume</button></form>
+{% if not me.pro %}<form method="post" action="/upgrade"><input type="hidden" name="csrf" value="{{csrf}}"><button class="quiet">Upgrade to Pro</button></form>{% endif %}{% endblock %}

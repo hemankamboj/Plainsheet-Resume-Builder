@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block main %}
+{% macro f(n,l,ph="") %}<label>{{l}}<input name="{{n}}" value="{{d.get(n,'')}}" placeholder="{{ph}}"></label>{% endmacro %}
+{% macro t(n,l) %}<label>{{l}}<textarea name="{{n}}" rows="4">{{d.get(n,'')}}</textarea></label>{% endmacro %}
+<form method="post"><input type="hidden" name="csrf" value="{{csrf}}">
+<button class="hide" name="action" value="save">Save</button>
+<label>Version name<input name="title" value="{{r.title}}"></label>
+<label>Template<select name="theme">{% for x in themes %}<option {{'selected' if d.get('theme')==x}} {{'disabled' if not me.pro and x!='classic'}}>{{x}}</option>{% endfor %}</select></label>
+<h2>1. About you</h2><div class="grid">{{f("name","Full name")}}{{f("headline","Headline")}}{{f("email","Email")}}{{f("phone","Phone","+91 98765 43210")}}{{f("location","Location")}}{{f("website","Website","https://")}}</div>
+{{t("summary","Summary")}}
+<h2>2. Experience</h2>{% for i in range(4) %}{% set p="experience%d_"%i %}<details {{'open' if i==0 or d.get(p~'company')}}><summary>Role {{i+1}}</summary><div class="grid">{{f(p~"company","Company")}}{{f(p~"position","Job title")}}{{f(p~"start_date","Start","2024-01")}}{{f(p~"end_date","End","2026-03 or present")}}</div>{{t(p~"bullets","What you did, one bullet per line")}}</details>{% endfor %}
+<h2>3. Education</h2>{% for i in range(2) %}{% set p="education%d_"%i %}<details {{'open' if i==0 or d.get(p~'institution')}}><summary>School {{i+1}}</summary><div class="grid">{{f(p~"institution","School")}}{{f(p~"area","Field of study")}}{{f(p~"degree","Degree","BSc")}}{{f(p~"end_date","Finished","2023-05")}}</div></details>{% endfor %}
+<h2>4. Skills</h2>{{f("skills","Skills, separated by commas")}}
+<h2>5. Tailor to a job</h2><label>Job description<textarea name="job" rows="5"></textarea></label>
+<div class="bar"><button name="action" value="save">Save</button><button name="action" value="copy" class="quiet">Save as new version</button><button name="action" value="improve" class="quiet">Improve bullets</button><button name="action" value="tailor" class="quiet">Tailor to job</button><button name="action" value="pdf">Download PDF</button></div></form>{% endblock %}
