@@ -28,3 +28,5 @@ Resume builder using [RenderCV](https://github.com/rendercv/rendercv) (MIT) for 
 
 ## Before charging real money
 Add password reset, login and AI rate limits, a cancel-subscription link (Stripe customer portal), account deletion, and privacy and terms pages.
+# Plainsheet-Resume-Builder
+Resume Builder using Python Flask
